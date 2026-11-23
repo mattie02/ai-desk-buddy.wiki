@@ -1,7 +1,55 @@
-# AI Desk Buddy
+# AI Desk Buddy documentation
 
-Hold the touch pad, speak, release, and hear an AI reply. The ESP32 also runs a local focus countdown that finishes if Wi-Fi disconnects.
+**Snapshot: November 23, 2026 — before spoken timer tools.**
 
-Documentation covers hardware, setup, architecture, protocol, timers, verification, troubleshooting, and planned work.
+AI Desk Buddy is a working breadboard prototype: hold a capacitive touch pad, speak, release it, and hear an AI reply. An ESP32 drives the microphone, amplifier, speaker, OLED, and local focus countdown. A Mac handles network sessions, OpenAI credentials, voice, personality, and reply gain.
 
-[Versioned documentation](https://github.com/mattie02/ai-desk-buddy/tree/main/docs/wiki)
+## What works
+
+| Capability | Current evidence |
+| --- | --- |
+| Quiet boot tone | Heard through the included speaker |
+| INMP441 capture | Quiet/speech level changes and intelligible echo verified |
+| Touch hold/release | Paired edges verified; used for accepted voice turns |
+| SSD1306 OLED | Visible status text and countdown confirmed |
+| Local echo | Four logged turns completed after the capture fix |
+| OpenAI Realtime voice | Audible AI replies confirmed |
+| Buffered playback | User reported smooth playback after the stutter fix |
+| Typed local focus timer | 10-second countdown and two chimes verified with ESP32 Wi-Fi held off |
+| Automated checks | Last run: 16 tests passed; both firmware targets build |
+
+**Not implemented:** spoken timer start/status/cancel, a typed timer cancellation command, timer persistence across reset/power loss, and an enclosure/single-cable design.
+
+## Find the right guide
+
+- [Hardware and wiring](Hardware-and-Wiring): exact GPIO and power connections.
+- [Setup and operation](Setup-and-Operation): run a fresh checkout, then echo and Realtime.
+- [Architecture](Architecture): how the ESP32 and Mac divide the work.
+- [Protocol](Protocol): messages, PCM formats, credits, and timer receipts.
+- [Focus timer](Focus-Timer): commands, offline behavior, and limitations.
+- [Verification and troubleshooting](Verification-and-Troubleshooting): evidence, regressions, and practical checks.
+- [Roadmap](Roadmap): next changes and acceptance criteria.
+- [Maintaining the docs](Maintaining-the-Docs): source files and wiki publication.
+
+## Everyday commands
+
+Run the backend from the repository's `backend/` directory:
+
+```sh
+npm start
+```
+
+In a second terminal in the same directory:
+
+```sh
+npm run timer -- start 25m
+npm run timer -- status
+```
+
+Wait for `Ready` before holding the pad for a voice turn. Spoken requests do not currently invoke timer actions; use the typed command.
+
+## Project boundaries
+
+This is a local-network prototype intended to inform a later HAL-inspired build. It is not an always-listening assistant. Voice and personality are backend settings, not firmware constants. Voice service needs the Mac and network; an accepted focus countdown does not.
+
+Repository: [mattie02/ai-desk-buddy](https://github.com/mattie02/ai-desk-buddy).
