@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Hardware and wiring](Hardware-and-Wiring)
 - [Setup and operation](Setup-and-Operation)
+- [Wi-Fi setup](Wi-Fi-Setup)
 - [Architecture](Architecture)
 - [Protocol](Protocol)
 - [Usage and costs](Usage-and-Costs)
