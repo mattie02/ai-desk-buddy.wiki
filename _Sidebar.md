@@ -5,6 +5,7 @@
 - [Setup and operation](Setup-and-Operation)
 - [Architecture](Architecture)
 - [Protocol](Protocol)
+- [Spoken timers](Spoken-Timers)
 - [Focus timer](Focus-Timer)
 - [Verification and troubleshooting](Verification-and-Troubleshooting)
 - [Roadmap](Roadmap)
